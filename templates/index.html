@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm thử Thêm Lớp - Apple Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-color: #0071e3;
+            --card-bg: #f5f5f7;
+            --border-color: #d2d2d7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 40px;
+            border-radius: 28px;
+            /* Apple style shadow */
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        input {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 15px;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+            background-color: white;
+        }
+
+        .btn-run {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 980px;
+            padding: 14px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-run:hover {
+            background-color: #0077ed;
+            transform: scale(1.02);
+        }
+
+        .btn-run:active {
+            transform: scale(0.98);
+        }
+
+        .btn-run:disabled {
+            background-color: #d2d2d7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Status & Logs */
+        #log-container {
+            margin-top: 25px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 15px;
+            height: 180px;
+            overflow-y: auto;
+            font-size: 13px;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .log-entry {
+            margin-bottom: 6px;
+            line-height: 1.5;
+            color: #424245;
+        }
+
+        .log-entry.info { color: var(--accent-color); }
+        .log-entry.success { color: #248a3d; font-weight: 600; }
+        .log-entry.error { color: #ff3b30; }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background-color: #e5e5ea;
+            border-radius: 3px;
+            margin-top: 20px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            background-color: var(--card-bg);
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .loader {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-bottom-color: white;
+            border-radius: 50%;
+            display: none;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kiểm thử Thêm Lớp</h1>
+        <p class="subtitle">Cấu hình kịch bản Selenium tự động</p>
+
+        <div class="form-group">
+            <label>Tài khoản Email</label>
+            <input type="text" id="email" value="toducminh2004@gmail.com">
+        </div>
+
+        <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="password" value="User123!@#">
+        </div>
+
+        <div class="form-group">
+            <label>Tên lớp học mẫu</label>
+            <input type="text" id="class_name" value="Lớp Toán 10A1">
+        </div>
+
+        <button id="runBtn" class="btn-run" onclick="startTest()">
+            <span class="loader" id="loader"></span>
+            <span id="btnText">Chạy kịch bản ngay</span>
+        </button>
+
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="status" class="status-badge">Sẵn sàng</div>
+        
+        <div id="log-container"></div>
+    </div>
+
+    <script>
+        let eventSource;
+
+        function startTest() {
+            const runBtn = document.getElementById('runBtn');
+            const loader = document.getElementById('loader');
+            const btnText = document.getElementById('btnText');
+            const logContainer = document.getElementById('log-container');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+            const statusBadge = document.getElementById('status');
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const className = document.getElementById('class_name').value;
+
+            runBtn.disabled = true;
+            loader.style.display = 'inline-block';
+            btnText.innerText = 'Đang chạy...';
+            logContainer.style.display = 'block';
+            logContainer.innerHTML = '';
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+            statusBadge.style.display = 'inline-block';
+            statusBadge.innerText = 'Khởi tạo...';
+
+            const url = `/run-test?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}&class_name=${encodeURIComponent(className)}`;
+            eventSource = new EventSource(url);
+
+            eventSource.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                
+                if (data.type === 'log') {
+                    const entry = document.createElement('div');
+                    entry.className = `log-entry ${data.level || ''}`;
+                    entry.innerText = `• ${data.message}`;
+                    logContainer.appendChild(entry);
+                    logContainer.scrollTop = logContainer.scrollHeight;
+                } else if (data.type === 'progress') {
+                    progressFill.style.width = `${data.value}%`;
+                    statusBadge.innerText = data.status;
+                } else if (data.type === 'done') {
+                    eventSource.close();
+                    runBtn.disabled = false;
+                    loader.style.display = 'none';
+                    btnText.innerText = 'Chạy lại';
+                    statusBadge.innerText = 'Hoàn thành';
+                    statusBadge.style.backgroundColor = '#e8f5e9';
+                    statusBadge.style.color = '#2e7d32';
+                } else if (data.type === 'error') {
+                    eventSource.close();
+                    runBtn.disabled = false;
+                    loader.style.display = 'none';
+                    btnText.innerText = 'Thử lại';
+                    statusBadge.innerText = 'Lỗi thực thi';
+                    statusBadge.style.backgroundColor = '#ffebee';
+                    statusBadge.style.color = '#c62828';
+                }
+            };
+
+            eventSource.onerror = function() {
+                eventSource.close();
+                runBtn.disabled = false;
+                loader.style.display = 'none';
+            };
+        }
+    </script>
+</body>
+</html>
